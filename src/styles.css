@@ -1558,3 +1558,9 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
   .fb { padding-right: 84px; }
   .size-chart { font-size: 11px; }
 }
+
+/* hero idle float: glow breathes opposite the bob */
+.hs .glow { opacity: calc(.82 + var(--idle-glow, 0)); }
+@media (prefers-reduced-motion: reduce) {
+  .hs .glow { opacity: .82; }
+}

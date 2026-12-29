@@ -117,7 +117,7 @@ function Index() {
     let raf = 0;
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
-    const update = () => {
+    const update = (now: number = performance.now()) => {
       raf = 0;
       const hw = hwRef.current;
       if (!hw) return;
@@ -128,6 +128,14 @@ function Index() {
       // the dropping itself, not idle waiting, fills the scroll.
       const fallRaw = seg(p, 0.04, 0.62);
       const fall = reduced ? fallRaw : Math.pow(fallRaw, 1.35);
+      // Idle float at rest, layered like PULSE and ZERO. Slow bob
+      // with a slight sway, fading out as the fall begins so the
+      // handover into the drop has no jump.
+      const idleAmp = reduced ? 0 : 1 - seg(p, 0.02, 0.14);
+      const idlePhase = (now / 5200) * Math.PI * 2;
+      const idleS = Math.sin(idlePhase);
+      const idleBob = idleS * 12 * idleAmp;
+      const idleSway = Math.sin(idlePhase + 1.3) * 0.7 * idleAmp;
       // Short pose crossfade at matched size and feet, no pop.
       const swap = seg(p, 0.605, 0.645);
       const crew = seg(p, 0.65, 0.8);
@@ -157,7 +165,7 @@ function Index() {
         // Lift the falling figure itself so its feet meet the
         // landed floor line exactly at the crossfade.
         const lift = (window.innerWidth <= 800 ? 1.1 : 1.55) * fall;
-        floatRef.current.style.transform = reduced ? "none" : `translateY(${-lift.toFixed(2)}vh) rotate(${(-9 * (1 - fall)).toFixed(2)}deg) scale(${fs.toFixed(3)})`;
+        floatRef.current.style.transform = reduced ? "none" : `translateY(calc(${-lift.toFixed(2)}vh + ${idleBob.toFixed(2)}px)) rotate(${(-9 * (1 - fall) + idleSway).toFixed(2)}deg) scale(${fs.toFixed(3)})`;
       }
       const heroOut = seg(p, 0.04, 0.38);
       if (mastRef.current) {
@@ -193,7 +201,8 @@ function Index() {
       if (stageRef.current) {
         const st = stageRef.current.style;
         st.setProperty("--bone", String(seg(p, 0.38, 0.62)));
-        st.setProperty("--shadow", String(0.2 + fall * 0.8));
+        st.setProperty("--shadow", String(Math.max(0.08, 0.2 + fall * 0.8 + idleS * 0.07 * idleAmp)));
+        st.setProperty("--idle-glow", String(-idleS * 0.18 * idleAmp));
         st.setProperty("--info", String(seg(p, 0.65, 0.77)));
         st.setProperty("--hero-ui", String(1 - seg(p, 0.04, 0.16)));
         st.setProperty("--swap", String(swap));
@@ -201,6 +210,7 @@ function Index() {
         st.setProperty("--fall", String(fall));
         st.setProperty("--impact", String(impact));
       }
+      if (p < 0.18 && !reduced && !raf) raf = requestAnimationFrame(update);
     };
     const onS = () => { if (!raf) raf = requestAnimationFrame(update); };
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
