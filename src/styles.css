@@ -1566,4 +1566,21 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
 }
 
 /* header wordmark as live text, same Montserrat as hero and footer */
-.logo-text { font: 700 26px/.8 Montserrat, sans-serif; letter-spacing: -.01em; color: #fff; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility; }
+.logo-text { font: 800 26px/.8 Montserrat, sans-serif; letter-spacing: -.065em; color: #fff; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility; }
+
+/* header wordmark inverts against light sections, exact hero settings */
+.nav { mix-blend-mode: difference; background: none; }
+.nav.solid { background: none; backdrop-filter: none; }
+
+/* piece tags anchored to the piece they belong to */
+.piece-zone { height: 50%; }
+.zone-top { top: 0; }
+.zone-bottom { bottom: 0; }
+.piece-tag { right: -12%; cursor: pointer; }
+.tag-top { top: 26%; }
+.tag-bottom { bottom: 20%; }
+.piece-plus { width: 42px; height: 42px; font-size: 24px; }
+@media (max-width: 800px) {
+  .piece-tag { right: 0; }
+  .piece-plus { width: 38px; height: 38px; }
+}

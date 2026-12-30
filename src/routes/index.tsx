@@ -591,7 +591,7 @@ function Index() {
                           onBlur={() => setPieceHover((h) => (h === which ? null : h))}
                           onClick={(e) => { e.stopPropagation(); openPiece(o, which, e.currentTarget.closest(".slot")); }}
                         />
-                        <span className={"piece-tag tag-" + which + (pieceHover === which ? " on" : "")} onMouseEnter={() => { tagHoverRef.current = true; window.clearTimeout(hoverTimerRef.current); }} onMouseLeave={() => { tagHoverRef.current = false; }}>
+                        <span className={"piece-tag tag-" + which + (pieceHover === which ? " on" : "")} onMouseEnter={() => { tagHoverRef.current = true; window.clearTimeout(hoverTimerRef.current); }} onMouseLeave={() => { tagHoverRef.current = false; }} onClick={(e) => { e.stopPropagation(); openPiece(o, which, e.currentTarget.closest(".slot")); }}>
                           <span className="piece-tag-text">{pc.name} {rs(pc.price)}</span>
                           <button
                             type="button"
