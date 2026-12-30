@@ -1586,3 +1586,7 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
 }
 
 .piece-tag { padding: 7px 15px 7px 7px; }
+
+/* pill back to original size, plus first */
+.piece-tag { gap: 7px; padding: 5px 11px 5px 5px; font-size: 11.5px; }
+.piece-plus { width: 28px; height: 28px; font-size: 16px; }
