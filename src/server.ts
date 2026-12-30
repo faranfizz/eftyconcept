@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { OG_JPEG_BASE64 } from "./lib/og-image";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +47,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (new URL(request.url).pathname === "/og-image.jpg") {
+      const bytes = Uint8Array.from(atob(OG_JPEG_BASE64), (c) => c.charCodeAt(0));
+      return new Response(bytes, {
+        headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" },
+      });
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
