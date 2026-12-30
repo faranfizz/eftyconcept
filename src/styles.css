@@ -1564,3 +1564,12 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
 @media (prefers-reduced-motion: reduce) {
   .hs .glow { opacity: .82; }
 }
+
+/* vector brand logo in hero and footer, traced from the header logo */
+.logo-word { display: block; height: auto; overflow: visible; }
+.logo-word path { fill: currentColor; fill-rule: evenodd; }
+.hs .mast { color: var(--fg); }
+.hs .mast .logo-word { width: 1.55em; margin-top: .52em; }
+.hs .mast .logo-letter { transform-box: fill-box; animation: rise 1.5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(.15s + var(--i) * .1s); }
+.hs .mast.front .logo-letter { animation: none; }
+footer .big .logo-word { width: 1.85em; margin: 0 auto; }
