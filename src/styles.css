@@ -1566,4 +1566,4 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
 }
 
 /* header wordmark as live text, same Montserrat as hero and footer */
-.logo-text { font: 800 27px/.8 Montserrat, sans-serif; letter-spacing: -.065em; color: var(--fg); }
+.logo-text { font: 800 26px/.8 Montserrat, sans-serif; letter-spacing: -.02em; color: var(--fg); }
