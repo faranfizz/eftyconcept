@@ -1590,3 +1590,15 @@ footer .big { line-height: .95; padding-bottom: .18em; margin: 56px 0 6px; }
 /* pill back to original size, plus first */
 .piece-tag { gap: 7px; padding: 5px 11px 5px 5px; font-size: 11.5px; }
 .piece-plus { width: 28px; height: 28px; font-size: 16px; }
+
+/* NEW DROPS words converge with scroll, same as Hefty on style */
+.rail-title { display: flex; justify-content: center; gap: .24em; }
+.rail-title span { display: inline-block;
+  transform: translateX(calc(max(0, 1 - var(--rail-p, 0) * 1.25) * (var(--i) * 2 - 1) * 13vw));
+  opacity: calc(var(--rail-p, 0) * 2.2 - .2); will-change: transform, opacity; }
+.rail-sub, .rail.in .rail-sub { animation: none;
+  opacity: calc(var(--rail-p, 0) * 2 - .7);
+  transform: translateY(calc(max(0, 1 - var(--rail-p, 0) * 1.4) * 16px)); }
+@media (prefers-reduced-motion: reduce) {
+  .rail-title span, .rail-sub { transform: none; opacity: 1; }
+}

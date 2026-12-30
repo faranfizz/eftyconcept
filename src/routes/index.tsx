@@ -642,8 +642,8 @@ function Index() {
       </section>
 
       <section className={"rail" + (railIn ? " in" : "")} id="new-drops" ref={railBoxRef}>
-        <h2 className="rail-title" aria-label="New Drops">{"NEW DROPS".split("").map((c, i) => (
-          <span className="rail-letter-mask" key={i} aria-hidden><span className="rail-letter" style={{ ["--i" as string]: i }}>{c === " " ? "\u00a0" : c}</span></span>
+        <h2 className="rail-title" aria-label="New Drops">{["NEW", "DROPS"].map((w, i) => (
+          <span key={w} aria-hidden style={{ ["--i" as string]: i }}>{w}</span>
         ))}</h2>
         <p className="rail-sub">Made for the new generations</p>
         <div className="rail-room" aria-hidden><span className="rail-wall-l" /><span className="rail-wall-r" /><span className="rail-floor" /></div>
